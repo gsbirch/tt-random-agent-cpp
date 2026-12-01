@@ -31,6 +31,7 @@ services:
       - ./root/app:/app
       # Prevent the compiled files from being part of the volume.
       - /app/build
+      - ../tt-client-cpp:/library
     # Make this container interactive when it starts.
     stdin_open: true
     tty: true

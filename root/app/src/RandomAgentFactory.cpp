@@ -3,8 +3,7 @@
 
 #include <iostream>
 
-RandomAgentFactory::RandomAgentFactory(const std::string &url, const int port)
-: url(url), port(port)
+RandomAgentFactory::RandomAgentFactory()
 {
     
 }
@@ -21,7 +20,7 @@ void RandomAgentFactory::onStart() const
 
 std::unique_ptr<tt::Client> RandomAgentFactory::create() const
 {
-    return std::make_unique<RandomAgent>(url, port);
+    return std::make_unique<RandomAgent>();
 }
 
 void RandomAgentFactory::onClose() const

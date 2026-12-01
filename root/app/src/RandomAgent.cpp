@@ -15,26 +15,24 @@ const double RandomAgent::SUCCEED_PROBABILITY = 0.8;
 const long RandomAgent::DEFAULT_DELAY = 5000;
 int RandomAgent::nextID = 0;
 
-const std::string RandomAgent::DEFAULT_URL = "localhost";
-const int RandomAgent::DEFAULT_PORT = 9005;
-
-RandomAgent::RandomAgent(const std::string &url, int port, long seed, long delay):
-Client("random", "", tt::Role::NONE, "", url, port), delay(delay), rng(seed)
+RandomAgent::RandomAgent(long seed, long delay):
+// Super constructor arguments:
+// 1. name - The agent's name. Hard-code this.
+// 2. world - The name of the story world the agent will play in. Leave empty
+//      if this agent can play in any world.
+// 3. role - Set to ROLE::NONE if the agent can play either role, or set to
+//      Role::GAME_MASTER or Role::PLAYER.
+Client("random", "", tt::Role::NONE), delay(delay), rng(seed)
 {
 }
 
-RandomAgent::RandomAgent(const std::string &url, int port, long delay):
-RandomAgent(url, port, time(0), delay)
-{
-}
-
-RandomAgent::RandomAgent(const std::string &url, const int port) : 
-RandomAgent(url, port, DEFAULT_DELAY)
+RandomAgent::RandomAgent(long delay):
+RandomAgent(time(0), delay)
 {
 }
 
 RandomAgent::RandomAgent():
-RandomAgent(DEFAULT_URL, DEFAULT_PORT)
+RandomAgent(time(0), DEFAULT_DELAY)
 {
 }
 

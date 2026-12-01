@@ -29,12 +29,6 @@
 
 class RandomAgent : public tt::Client {
     public:
-        /** The default server URL used if none is provided */
-        static const std::string DEFAULT_URL;
-
-        /** The default network port used if none is provided */
-        static const int DEFAULT_PORT;
-
         /** A unique ID number used to identify this agent */
         std::atomic<int> id = nextID++;
 
@@ -44,31 +38,18 @@ class RandomAgent : public tt::Client {
         /**
          * Creates a new random agent with the given settings.
          * 
-         * @param url the URL of the server to connect to
-         * @param port the network port to connect to the server on
          * @param seed the seed used by the pseudo-random number generator that
          * makes decisions
          * @param delay the max milliseconds to wait before taking a turn
          */
-        RandomAgent(const std::string& url, int port, long seed, long delay);
+        RandomAgent(long seed, long delay);
 
         /**
          * Creates a new random agent with the given settings.
          * 
-         * @param url the URL of the server to connect to
-         * @param port the network port to connect to the server on
          * @param delay the max milliseconds to wait before taking a turn
          */
-        RandomAgent(const std::string& url, int port, long delay);
-
-        /**
-         * Creates a new random agent with a random starting seed and the {@link
-         * #DEFAULT_DELAY default delay} time.
-         * 
-         * @param url the URL of the server to connect to
-         * @param port the network port to connect to the server on
-         */
-        RandomAgent(const std::string& url, int port);
+        RandomAgent(long delay);
 
         /**
          * Creates a new random agent with a random starting seed and default
