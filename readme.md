@@ -1,6 +1,6 @@
 # Tandem Tales Random Agent (C++)
 
-
+https://github.com/user-attachments/assets/4e00a09b-5178-4d87-9e2f-00f8a5dcd83b
 
 This repository provides a simple example of how to create a
 [Tandem Tales](https://sgware.github.io/tt) agent in C++ that makes random
