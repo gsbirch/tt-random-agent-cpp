@@ -91,7 +91,7 @@ to play in the `tutorial` world and only in the `GAME_MASTER` role. You'll need
 to change your agent constructor to look something like this:
 ```
 RandomAgent::RandomAgent(long seed, long delay):
-    Client("barista", "tutorial", tt::Role::GAME_MASTER), delay(delay), rng(seed) 
+Client("barista", "tutorial", tt::Role::GAME_MASTER), delay(delay), rng(seed) 
 {
 }
 ```
@@ -129,19 +129,19 @@ choice from `status->getChoices()` that you want to make.
 Change the `on_choice(const tt::Status*)` method to include something like this to print the `world` and `status`
 objects to file so you can see all the useful information in them:
 ```
-    // Make sure to include these at the top of the file
-    #include <fstream>
-    #include <nlohmann/json.hpp>
+// Make sure to include these at the top of the file
+#include <fstream>
+#include <nlohmann/json.hpp>
 
-    std::ofstream statusFile("status.json");
-    nlohmann::json s = *status;
-    statusFile << s.dump(4) << std::endl;
-    statusFile.close();
-    
-    std::ofstream worldFile("world.json");
-    nlohmann::json w = *getWorld();
-    worldFile << w.dump(4) << std::endl;
-    worldFile.close();
+std::ofstream statusFile("status.json");
+nlohmann::json s = *status;
+statusFile << s.dump(4) << std::endl;
+statusFile.close();
+
+std::ofstream worldFile("world.json");
+nlohmann::json w = *getWorld();
+worldFile << w.dump(4) << std::endl;
+worldFile.close();
 ```
 
 Now take a look at
