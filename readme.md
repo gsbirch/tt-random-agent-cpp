@@ -91,7 +91,9 @@ to play in the `tutorial` world and only in the `GAME_MASTER` role. You'll need
 to change your agent constructor to look something like this:
 ```
 RandomAgent::RandomAgent(long seed, long delay):
-    Client("barista", "tutorial", tt::Role::GAME_MASTER), delay(delay), rng(seed) {}
+    Client("barista", "tutorial", tt::Role::GAME_MASTER), delay(delay), rng(seed) 
+{
+}
 ```
 And don't forget to change the [`.env`](.env) file to match:
 ```
