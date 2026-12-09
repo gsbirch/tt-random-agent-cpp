@@ -62,8 +62,9 @@ computer.
 The first thing you should do to customize this agent is to change its name.
 Find the agent constructor in [`RandomAgent.cpp`](root/app/src/RandomAgent.cpp):
 ```
-RandomAgent::RandomAgent(const std::string &url, int port, long seed, long delay):
-    Client("random", "", tt::Role::NONE), delay(delay), rng(seed)
+Client("random", "", tt::Role::NONE), delay(delay), rng(seed)
+{
+}
 ```
 Change the string `"random"` to your agent's new name.
 
@@ -88,7 +89,7 @@ master). Most agents aren't that flexible. Suppose your agent is only designed
 to play in the `tutorial` world and only in the `GAME_MASTER` role. You'll need
 to change your agent constructor to look something like this:
 ```
-RandomAgent::RandomAgent(const std::string &url, int port, long seed, long delay):
+RandomAgent::RandomAgent(long seed, long delay):
     Client("barista", "tutorial", tt::Role::GAME_MASTER), delay(delay), rng(seed)
 ```
 And don't forget to change the [`.env`](.env) file to match:
@@ -153,8 +154,9 @@ implement the
 [`create`](https://gsbirch.github.io/tt-client-cpp/classtt_1_1ClientFactory.html#a2b3546a43c2c93bc54e2bc9482056987)
 method like this:
 ```
-std::unique_ptr<tt::Client> RandomAgentFactory::create() const {
-    return std::make_unique<RandomAgent>(url, port);
+std::unique_ptr<tt::Client> RandomAgentFactory::create() const
+{
+    return std::make_unique<RandomAgent>();
 }
 ```
 
@@ -164,7 +166,7 @@ you'll see the code that makes a
 new factory and runs it:
 ```
 try {
-    RandomAgentFactory factory = RandomAgentFactory(url, port);
+    RandomAgentFactory factory = RandomAgentFactory();
     factory.execute();
 }
 ```
